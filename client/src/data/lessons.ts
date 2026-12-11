@@ -692,6 +692,304 @@ export const lessons: Lesson[] = [
     ],
   },
   {
+    id: 'book1-6',
+    book: 1,
+    number: 6,
+    title: '總複習',
+    pinyin: 'zǒng fùxí',
+    english: 'Review of lessons 1–5',
+    scenes: [
+      {
+        title: 'Greeting a family friend',
+        lines: [
+          line('A', '早啊！陳先生。', 'Zǎo a! Chén xiānshēng.', 'Good morning, Mr. Chen!'),
+          line('B', '早，叫我Alex就好。', 'Zǎo, jiào wǒ Alex jiù hǎo.', 'Morning, you can just call me Alex.'),
+          line('A', 'Alex，你好。', 'Alex, nǐhǎo.', 'Hi, Alex.'),
+          line('C', '你要叫「Alex叔叔」或「陳叔叔」，不可以只叫名字。', 'Nǐ yào jiào "Alex shúshu" huò "Chén shúshu", bù kěyǐ zhǐ jiào míngzi.', 'You should call him "Uncle Alex" or "Uncle Chen", you can\'t just call him by his name.'),
+        ],
+      },
+      {
+        title: 'Going for dumplings',
+        lines: [
+          line('A', '你吃飯了嗎？', 'Nǐ chīfàn le ma?', 'Have you eaten yet?'),
+          line('B', '還沒。', 'Hái méi.', 'No.'),
+          line('A', '我們去吃水餃，好嗎？', 'Wǒmen qù chī shuǐjiǎo, hǎo ma?', 'How about we go get dumplings?'),
+          line('B', '好啊！我要吃二十個。', 'Hǎo a! Wǒ yào chī èrshí ge.', 'OK! I want to eat 20.'),
+        ],
+      },
+      {
+        title: 'What don\'t you eat?',
+        lines: [
+          line('A', '要不要一起去吃飯？', 'Yào búyào yìqǐ qù chīfàn?', 'Do you want to go eat together?'),
+          line('B', '你想吃什麼？', 'Nǐ xiǎng chī shénme?', 'What do you want to eat?'),
+          line('A', '我想吃牛排。', 'Wǒ xiǎng chī niúpái.', 'I want to eat steak.'),
+          line('B', '對不起，我不吃牛肉。', 'Duìbùqǐ, wǒ bù chī niúròu.', 'Sorry, I don\'t eat beef.'),
+          line('A', '也有雞排、豬排啊！', 'Yě yǒu jīpái, zhūpái a!', 'There are also chicken and pork chops!'),
+        ],
+      },
+    ],
+    practice: [
+      {
+        title: '語音總複習',
+        english: 'Pronunciation review',
+        description: 'The book asks you to write the pinyin for each picture. Untick "Show pinyin", say each word, then click it to check.',
+        groups: [
+          {
+            label: 'j q x',
+            words: [
+              word('雞', 'jī', 'chicken'),
+              word('橘', 'jú', 'tangerine'),
+              word('騎', 'qí', 'to ride'),
+              word('去', 'qù', 'to go'),
+              word('洗', 'xǐ', 'to wash'),
+              word('鬚', 'xū', 'beard'),
+            ],
+          },
+          {
+            label: 'zh ch sh r',
+            words: [
+              word('紙', 'zhǐ', 'paper'),
+              word('竹', 'zhú', 'bamboo'),
+              word('吃', 'chī', 'to eat'),
+              word('出', 'chū', 'to go out'),
+              word('獅', 'shī', 'lion'),
+              word('樹', 'shù', 'tree'),
+              word('日', 'rì', 'sun'),
+              word('入', 'rù', 'to enter'),
+            ],
+          },
+          {
+            label: 'z c s',
+            words: [
+              word('紫', 'zǐ', 'purple'),
+              word('足', 'zú', 'foot'),
+              word('刺', 'cì', 'to prick'),
+              word('粗', 'cū', 'thick'),
+              word('絲', 'sī', 'silk; thread'),
+              word('酥', 'sū', 'crispy'),
+            ],
+          },
+          {
+            label: 'y w f h',
+            words: [
+              word('衣', 'yī', 'clothes'),
+              word('舞', 'wǔ', 'to dance'),
+              word('魚', 'yú', 'fish'),
+              word('髮', 'fà', 'hair'),
+              word('飯', 'fàn', 'rice'),
+              word('花', 'huā', 'flower'),
+              word('喊', 'hǎn', 'to shout'),
+            ],
+          },
+        ],
+      },
+      {
+        title: '易混淆的語音比較',
+        english: 'Easily confused sounds',
+        description: 'Each pair differs by one sound. Play the two characters, then the two words built from them, and listen for the difference.',
+        groups: [
+          { label: 'r / l', words: [word('入', 'rù', 'to enter'), word('路', 'lù', 'road'), word('入口', 'rùkǒu', 'entrance'), word('路口', 'lùkǒu', 'intersection')] },
+          { label: 'sh / x', words: [word('樹', 'shù', 'tree'), word('畜', 'xù', 'to raise animals'), word('樹木', 'shùmù', 'trees'), word('畜牧', 'xùmù', 'animal husbandry')] },
+          { label: 'zh / ch', words: [word('招', 'zhāo', 'to recruit'), word('超', 'chāo', 'to surpass'), word('招生', 'zhāoshēng', 'to enrol students'), word('超生', 'chāoshēng', 'to be reborn')] },
+          { label: 's / sh', words: [word('四', 'sì', 'four'), word('是', 'shì', 'to be'), word('老四', 'lǎo sì', 'fourth eldest child'), word('老是', 'lǎoshì', 'always')] },
+          { label: 'x / s', words: [word('西', 'xī', 'west'), word('絲', 'sī', 'silk'), word('西瓜', 'xīguā', 'watermelon'), word('絲瓜', 'sīguā', 'loofah')] },
+          { label: 'qu / qi', words: [word('去', 'qù', 'to go'), word('汽', 'qì', 'steam'), word('去油', 'qù yóu', 'to degrease'), word('汽油', 'qìyóu', 'petrol')] },
+          { label: 'z / j', words: [word('字', 'zì', 'character'), word('記', 'jì', 'to remember'), word('字意', 'zìyì', 'meaning of a word'), word('記憶', 'jìyì', 'memory')] },
+          { label: 'j / z', words: [word('幾', 'jǐ', 'how many'), word('紫', 'zǐ', 'purple'), word('幾色', 'jǐ sè', 'how many colours?'), word('紫色', 'zǐsè', 'purple')] },
+          { label: 'c / z', words: [word('菜', 'cài', 'vegetables; dishes'), word('在', 'zài', 'to be at'), word('菜場', 'càichǎng', 'food market'), word('在場', 'zàichǎng', 'to be present')] },
+          { label: 'zh / j', words: [word('柱', 'zhù', 'pillar'), word('句', 'jù', 'sentence'), word('柱子', 'zhùzi', 'pillar'), word('句子', 'jùzi', 'sentence')] },
+          { label: 'f / h', words: [word('飯', 'fàn', 'rice'), word('換', 'huàn', 'to exchange'), word('飯錢', 'fànqián', 'money for food'), word('換錢', 'huàn qián', 'to change money')] },
+          { label: 'f / h', words: [word('發', 'fā', 'to send out'), word('花', 'huā', 'flower'), word('發生', 'fāshēng', 'to happen'), word('花生', 'huāshēng', 'peanut')] },
+        ],
+      },
+      {
+        title: '短語跟讀練習',
+        english: 'Tongue twisters',
+        description: 'Listen, then read along. Try them slowly first, then at normal speed.',
+        examples: [
+          word('早上起床做早操。', 'Zǎoshang qǐchuáng zuò zǎocāo.', 'Get up in the morning and do stretches.'),
+          word('西施喜歡在溪邊沉思。', 'Xīshī xǐhuān zài xī biān chénsī.', 'Xishi likes to think by the stream.'),
+          word('我家老四老是吃柿子。', 'Wǒ jiā lǎo sì lǎoshì chī shìzi.', 'The fourth child in my family is always eating persimmons.'),
+          word('請問，這盒彩色筆有幾枝紫色的？', 'Qǐngwèn, zhè hé cǎisèbǐ yǒu jǐ zhī zǐsè de?', 'Excuse me, how many purple pens are in this box of coloured pens?'),
+        ],
+        groups: [],
+      },
+      {
+        title: '形似字比較',
+        english: 'Look-alike characters',
+        description: 'Each pair looks alike but sounds different. The book asks you to fill in the right one in each word.',
+        groups: [
+          { label: '上 / 下', words: [word('上面', 'shàngmiàn', 'above'), word('下面', 'xiàmiàn', 'below')] },
+          { label: '喝 / 渴', words: [word('喝水', 'hē shuǐ', 'to drink water'), word('口渴', 'kǒukě', 'to be thirsty')] },
+          { label: '找 / 我', words: [word('找錢', 'zhǎoqián', 'to give change'), word('我家', 'wǒ jiā', 'my home')] },
+          { label: '怕 / 拍', words: [word('怕蛇', 'pà shé', 'to be afraid of snakes'), word('拍手', 'pāi shǒu', 'to clap')] },
+          { label: '話 / 語', words: [word('說話', 'shuōhuà', 'to speak'), word('語言', 'yǔyán', 'language')] },
+          { label: '姓 / 性', words: [word('姓名', 'xìngmíng', 'full name'), word('個性', 'gèxìng', 'personality')] },
+          { label: '請 / 情', words: [word('請說', 'qǐng shuō', 'please speak'), word('事情', 'shìqíng', 'things (to do)')] },
+          { label: '去 / 走', words: [word('出去', 'chūqù', 'to go out'), word('走去', 'zǒuqù', 'to walk over')] },
+          { label: '忙 / 忘', words: [word('很忙', 'hěn máng', 'to be very busy'), word('忘了', 'wàng le', 'to have forgotten')] },
+          { label: '抬 / 拾', words: [word('抬頭', 'táitóu', 'to raise one\'s head'), word('拾元', 'shí yuán', '10 dollars')] },
+          { label: '起 / 超', words: [word('起來', 'qǐlái', 'to get up'), word('超市', 'chāoshì', 'supermarket')] },
+        ],
+      },
+      {
+        title: '自我介紹練習',
+        english: 'Self-introduction',
+        description: 'Jeff introduces himself. Read along, then swap in your own name, nationality, family and likes.',
+        examples: [
+          word('你們好，我叫杰夫，我是德國人。', 'Nǐmen hǎo, wǒ jiào Jiéfū, wǒ shì Déguó rén.', 'Hello everyone, my name is Jeff and I\'m German.'),
+          word('我家有四個人，爸爸、媽媽、妹妹和我。', 'Wǒ jiā yǒu sì ge rén, bàba, māma, mèimei hé wǒ.', 'There are four people in my family: Dad, Mum, my younger sister and me.'),
+          word('我喜歡喝茶，不喜歡喝咖啡。', 'Wǒ xǐhuān hē chá, bù xǐhuān hē kāfēi.', 'I like drinking tea, but not coffee.'),
+          word('我喜歡吃豬腳，不喜歡吃雞腳。', 'Wǒ xǐhuān chī zhūjiǎo, bù xǐhuān chī jījiǎo.', 'I like pig\'s trotters, but not chicken feet.'),
+        ],
+        groups: [],
+      },
+    ],
+  },
+  {
+    id: 'book1-7',
+    book: 1,
+    number: 7,
+    title: '讚美與回應（一）',
+    pinyin: 'zànměi yǔ huíyìng (yī)',
+    english: 'Compliments and responses (1)',
+    scenes: [
+      {
+        title: 'Your Chinese is good',
+        lines: [
+          line('A', '你中文說得很好。', 'Nǐ Zhōngwén shuō de hěn hǎo.', 'Your Chinese is really good.'),
+          line('B', '我說得不太好。', 'Wǒ shuō de bú tài hǎo.', 'I don\'t speak Chinese very well.'),
+          line('B', '我的老師教得好。', 'Wǒ de lǎoshī jiāo de hǎo.', 'Or: I have a very good teacher.'),
+          line('B', '謝謝，我學五年了。', 'Xièxie, wǒ xué wǔ nián le.', 'Or: Thank you, I\'ve studied Chinese for five years.'),
+        ],
+      },
+      {
+        title: 'On the basketball court',
+        lines: [
+          line('A', '你籃球打得真好！', 'Nǐ lánqiú dǎ de zhēn hǎo!', 'You\'re really good at basketball!'),
+          line('B', '找一天我們一起打。', 'Zhǎo yì tiān wǒmen yìqǐ dǎ.', 'Let\'s find a day to play together.'),
+          line('B', '你剛才還蓋我一個火鍋。', 'Nǐ gāngcái hái gài wǒ yí ge huǒguō.', 'Or: You just blocked my shot.'),
+        ],
+      },
+    ],
+    practice: [
+      {
+        title: '語調與擴展練習',
+        english: 'Intonation and build-up drill',
+        description: 'Build the sentence up one piece at a time. Pause briefly between words; 說 gets the main stress and 中 a lighter one.',
+        examples: [
+          word('說得很好', 'shuō de hěn hǎo', 'to speak very well'),
+          word('中文說得很好', 'Zhōngwén shuō de hěn hǎo', 'to speak Chinese very well'),
+          word('你中文說得很好。', 'Nǐ Zhōngwén shuō de hěn hǎo.', 'You speak Chinese very well.'),
+        ],
+        groups: [],
+      },
+      {
+        title: '情境練習',
+        english: 'Situational practice',
+        description: 'Swap in a different language, sport or level of praise: 你＿說得很好 · 你＿打得真好.',
+        examples: [
+          word('他中文說得很好，你籃球打得真好。', 'Tā Zhōngwén shuō de hěn hǎo, nǐ lánqiú dǎ de zhēn hǎo.', 'He speaks Chinese very well, and you play basketball very well.'),
+        ],
+        groups: [
+          {
+            head: word('文', 'wén', 'writing; language'),
+            words: [
+              word('中文', 'Zhōngwén', 'Chinese'),
+              word('日文', 'Rìwén', 'Japanese'),
+              word('法文', 'Fǎwén', 'French'),
+              word('德文', 'Déwén', 'German'),
+              word('泰文', 'Tàiwén', 'Thai'),
+              word('英文', 'Yīngwén', 'English'),
+              word('西班牙文', 'Xībānyáwén', 'Spanish'),
+            ],
+          },
+          {
+            head: word('球', 'qiú', 'ball'),
+            words: [
+              word('籃球', 'lánqiú', 'basketball'),
+              word('羽毛球', 'yǔmáoqiú', 'badminton'),
+              word('棒球', 'bàngqiú', 'baseball'),
+              word('曲棍球', 'qūgùnqiú', 'hockey'),
+              word('桌球', 'zhuōqiú', 'table tennis'),
+              word('高爾夫球', 'gāo\'ěrfūqiú', 'golf'),
+              word('美式足球', 'Měishì zúqiú', 'American football'),
+            ],
+          },
+          {
+            head: word('很好', 'hěn hǎo', 'very good'),
+            words: [
+              word('真好', 'zhēn hǎo', 'really good'),
+              word('很棒', 'hěn bàng', 'great; awesome'),
+              word('不錯', 'búcuò', 'not bad'),
+              word('還好', 'hái hǎo', 'okay'),
+              word('不太好', 'bú tài hǎo', 'not very good'),
+            ],
+          },
+        ],
+      },
+      {
+        title: '讚美與回應',
+        english: 'Compliments and modest replies',
+        description: 'In Chinese culture a compliment is usually brushed off modestly rather than simply accepted. Practise both sides.',
+        scenes: [
+          {
+            title: 'Not at all!',
+            lines: [
+              line('A', '你籃球打得真好！', 'Nǐ lánqiú dǎ de zhēn hǎo!', 'You\'re really good at basketball!'),
+              line('B', '哪裡，哪裡！', 'Nǎlǐ, nǎlǐ!', 'Not at all!'),
+            ],
+          },
+          {
+            title: 'Really?',
+            lines: [
+              line('A', '你的衣服好漂亮。', 'Nǐ de yīfú hǎo piàoliang.', 'Your clothes are really pretty.'),
+              line('B', '真的嗎？', 'Zhēn de ma?', 'Really?'),
+            ],
+          },
+          {
+            title: 'A friend\'s drawing',
+            lines: [
+              line('A', '你圖畫得真好！', 'Nǐ tú huà de zhēn hǎo!', 'Your drawing is really good!'),
+              line('B', '我隨便畫畫的。', 'Wǒ suíbiàn huàhua de.', 'I just scribbled something.'),
+            ],
+          },
+        ],
+        groups: [],
+      },
+      {
+        title: '漢字練習',
+        english: 'Character drill: the fire and metal radicals',
+        description: 'Characters with 火 (fire) are often about cooking or heat; characters with 金 (metal) are often metal objects or money. In brackets: the part added to the radical.',
+        groups: [
+          {
+            head: word('火', 'huǒ', 'fire'),
+            words: [
+              word('炒', 'chǎo', 'to stir-fry (火 + 少)'),
+              word('烤', 'kǎo', 'to roast (火 + 考)'),
+              word('煙', 'yān', 'smoke (火 + 垔)'),
+              word('照', 'zhào', 'to shine on (昭 + 灬)'),
+              word('煮', 'zhǔ', 'to boil (者 + 灬)'),
+              word('熱', 'rè', 'hot (埶 + 灬)'),
+              word('燙', 'tàng', 'very hot (湯 + 火)'),
+            ],
+          },
+          {
+            head: word('金', 'jīn', 'gold; metal'),
+            words: [
+              word('鍋', 'guō', 'pot; wok (金 + 咼)'),
+              word('鈔', 'chāo', 'banknote (金 + 少)'),
+              word('針', 'zhēn', 'needle (金 + 十)'),
+              word('銀', 'yín', 'silver (金 + 艮)'),
+              word('錢', 'qián', 'money (金 + 戔)'),
+              word('鐘', 'zhōng', 'clock (金 + 童)'),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'book2-1',
     book: 2,
     number: 1,
