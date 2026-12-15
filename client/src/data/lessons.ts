@@ -1173,6 +1173,172 @@ export const lessons: Lesson[] = [
     ],
   },
   {
+    id: 'book1-9',
+    book: 1,
+    number: 9,
+    title: '抱怨與回應（一）',
+    pinyin: 'bàoyuàn yǔ huíyìng (yī)',
+    english: 'Complaints and responses (1)',
+    scenes: [
+      {
+        title: 'Fed up',
+        lines: [
+          line('A', '好煩喔！', 'Hǎo fán ō!', 'How annoying!'),
+          line('B', '我們去逛街吧！', 'Wǒmen qù guàngjiē ba!', 'Let\'s go shopping!'),
+        ],
+      },
+      {
+        title: 'A hot day',
+        lines: [
+          line('A', '好熱喔！', 'Hǎo rè ō!', 'It\'s so hot!'),
+          line('B', '我們去吃冰吧！', 'Wǒmen qù chī bīng ba!', 'Let\'s go for some shaved ice!'),
+        ],
+      },
+    ],
+    practice: [
+      {
+        title: '語調與擴展練習',
+        english: 'Intonation and build-up drill',
+        description: 'Build the sentence up one piece at a time. Pause briefly between words; 逛 gets the main stress and 去 a lighter one.',
+        examples: [
+          word('逛街', 'guàngjiē', 'to go shopping'),
+          word('去逛街吧', 'qù guàngjiē ba', 'let\'s go shopping'),
+          word('我們去逛街吧！', 'Wǒmen qù guàngjiē ba!', 'Let\'s go shopping!'),
+        ],
+        groups: [],
+      },
+      {
+        title: '情境練習',
+        english: 'Situational practice',
+        description: 'Complain with 好…喔！ and suggest something with 我們去…吧！ The last two groups put the words into full sentences.',
+        examples: [
+          word('好煩喔！我們去逛街吧！', 'Hǎo fán ō! Wǒmen qù guàngjiē ba!', 'How annoying! Let\'s go shopping!'),
+        ],
+        groups: [
+          {
+            head: word('煩', 'fán', 'to be annoyed'),
+            words: [
+              word('熱', 'rè', 'hot'),
+              word('吵', 'chǎo', 'noisy'),
+              word('氣', 'qì', 'angry'),
+              word('冷', 'lěng', 'cold'),
+              word('餓', 'è', 'hungry'),
+              word('累', 'lèi', 'tired'),
+            ],
+          },
+          {
+            head: word('逛街', 'guàngjiē', 'to go shopping'),
+            words: [
+              word('看電影', 'kàn diànyǐng', 'to see a film'),
+              word('喝下午茶', 'hē xiàwǔchá', 'to have afternoon tea'),
+              word('泡溫泉', 'pào wēnquán', 'to go to a hot spring'),
+              word('吃大餐', 'chī dàcān', 'to eat a big meal'),
+              word('散步', 'sànbù', 'to take a walk'),
+              word('吃冰淇淋', 'chī bīngqílín', 'to have ice cream'),
+            ],
+          },
+          {
+            label: 'Complaints: 好…喔！',
+            words: [
+              word('好熱喔！', 'Hǎo rè ō!', 'It\'s so hot!'),
+              word('好吵喔！', 'Hǎo chǎo ō!', 'It\'s so noisy!'),
+              word('好氣喔！', 'Hǎo qì ō!', 'I\'m so angry!'),
+              word('好冷喔！', 'Hǎo lěng ō!', 'It\'s so cold!'),
+              word('好餓喔！', 'Hǎo è ō!', 'I\'m so hungry!'),
+              word('好累喔！', 'Hǎo lèi ō!', 'I\'m so tired!'),
+            ],
+          },
+          {
+            label: 'Suggestions: 我們去…吧！',
+            words: [
+              word('我們去看電影吧！', 'Wǒmen qù kàn diànyǐng ba!', 'Let\'s go and see a film!'),
+              word('我們去喝下午茶吧！', 'Wǒmen qù hē xiàwǔchá ba!', 'Let\'s go for afternoon tea!'),
+              word('我們去泡溫泉吧！', 'Wǒmen qù pào wēnquán ba!', 'Let\'s go to a hot spring!'),
+              word('我們去吃大餐吧！', 'Wǒmen qù chī dàcān ba!', 'Let\'s go for a big meal!'),
+              word('我們去散步吧！', 'Wǒmen qù sànbù ba!', 'Let\'s go for a walk!'),
+              word('我們去吃冰淇淋吧！', 'Wǒmen qù chī bīngqílín ba!', 'Let\'s go for ice cream!'),
+            ],
+          },
+        ],
+      },
+      {
+        title: '語音練習',
+        english: 'Pronunciation',
+        description: 'Words built from 熱 rè (hot) and 冷 lěng (cold). For r, curl the tongue back as for sh but let your voice buzz; keep l light and clear.',
+        groups: [
+          {
+            head: word('熱', 'rè', 'hot'),
+            words: [
+              word('真熱', 'zhēn rè', 'really hot'),
+              word('熱水', 'rè shuǐ', 'hot water'),
+              word('太熱', 'tài rè', 'too hot'),
+              word('熱心', 'rèxīn', 'enthusiastic'),
+              word('熱烈', 'rèliè', 'ardent; warm'),
+              word('熱鬧', 'rènào', 'bustling; lively'),
+            ],
+          },
+          {
+            head: word('冷', 'lěng', 'cold'),
+            words: [
+              word('很冷', 'hěn lěng', 'very cold'),
+              word('冷水', 'lěngshuǐ', 'cold water'),
+              word('冷凍', 'lěngdòng', 'to freeze'),
+              word('冰冷', 'bīnglěng', 'ice-cold'),
+              word('冷氣', 'lěngqì', 'air conditioning'),
+              word('寒冷', 'hánlěng', 'chilly'),
+            ],
+          },
+        ],
+      },
+      {
+        title: '抱怨與回應',
+        english: 'Complaints and responses',
+        description: 'People in Taiwan often complain with 好…喔！ (好熱喔, 好煩喔). A friend usually answers with a suggestion: 我們去…吧！',
+        scenes: [
+          {
+            title: 'Too much work',
+            lines: [
+              line('A', '好忙喔。', 'Hǎo máng ō.', 'So busy.'),
+              line('B', '我們去喝咖啡吧。', 'Wǒmen qù hē kāfēi ba.', 'Let\'s go for a cup of coffee.'),
+            ],
+          },
+        ],
+        groups: [],
+      },
+      {
+        title: '漢字練習',
+        english: 'Character drill: the food and walking radicals',
+        description: 'Characters with 食 (food, written 飠 on the left) are often about eating; characters with 辶 (walking) are often about movement or distance. In brackets: the part added to the radical.',
+        groups: [
+          {
+            head: word('食', 'shí', 'to eat; food'),
+            words: [
+              word('飯', 'fàn', 'rice; meal (飠 + 反)'),
+              word('飽', 'bǎo', 'full (飠 + 包)'),
+              word('餓', 'è', 'hungry (飠 + 我)'),
+              word('餅', 'bǐng', 'biscuit; pastry (飠 + 并)'),
+              word('餐', 'cān', 'meal (𣦼 + 食)'),
+              word('餃', 'jiǎo', 'dumpling (飠 + 交)'),
+              word('館', 'guǎn', 'public building (飠 + 官)'),
+            ],
+          },
+          {
+            head: { ...word('辶', 'chuò', 'to walk; to travel'), say: '綽' },
+            words: [
+              word('這', 'zhè', 'this (辶 + 言)'),
+              word('遠', 'yuǎn', 'far (辶 + 袁)'),
+              word('近', 'jìn', 'near (辶 + 斤)'),
+              word('進', 'jìn', 'to enter (辶 + 隹)'),
+              word('邊', 'biān', 'side (辶 + 臱)'),
+              word('過', 'guò', 'to pass (辶 + 咼)'),
+              word('逛', 'guàng', 'to stroll (辶 + 狂)'),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'book2-1',
     book: 2,
     number: 1,
