@@ -990,6 +990,189 @@ export const lessons: Lesson[] = [
     ],
   },
   {
+    id: 'book1-8',
+    book: 1,
+    number: 8,
+    title: '讚美與回應（二）',
+    pinyin: 'zànměi yǔ huíyìng (èr)',
+    english: 'Compliments and responses (2)',
+    scenes: [
+      {
+        title: 'After dinner',
+        lines: [
+          line('A', '今晚的菜真好吃。', 'Jīnwǎn de cài zhēn hǎochī.', 'Dinner was really good tonight.'),
+          line('B', '沒什麼菜，招待不周啊！', 'Méishénme cài, zhāodài bùzhōu a!', 'There weren\'t many dishes, I\'m not a good host!'),
+        ],
+      },
+      {
+        title: 'Nice clothes',
+        lines: [
+          line('A', '你這件衣服真好看。', 'Nǐ zhè jiàn yīfú zhēn hǎokàn.', 'Your clothes are so nice.'),
+          line('B', '真的嗎？', 'Zhēnde ma?', 'Really?'),
+          line('A', '你在哪裡買的？', 'Nǐ zài nǎ lǐ mǎi de?', 'Where did you buy them?'),
+          line('B', '我在士林夜市買的，很便宜。', 'Wǒ zài Shìlín yèshì mǎi de, hěn piányí.', 'I bought them at Shilin night market. They were very cheap.'),
+        ],
+      },
+    ],
+    practice: [
+      {
+        title: '語調與擴展練習',
+        english: 'Intonation and build-up drill',
+        description: 'Build the sentence up one piece at a time. Pause briefly between words; 真 gets the main stress and 菜 a lighter one.',
+        examples: [
+          word('真好吃', 'zhēn hǎochī', 'really delicious'),
+          word('菜真好吃', 'cài zhēn hǎochī', 'the food is really delicious'),
+          word('今晚的菜真好吃。', 'Jīnwǎn de cài zhēn hǎochī.', 'Dinner was really good tonight.'),
+        ],
+        groups: [],
+      },
+      {
+        title: '情境練習',
+        english: 'Situational practice',
+        description: 'Pattern: 這 + measure word + thing + 真 + compliment. Each thing takes its own measure word: the last group puts them together.',
+        examples: [
+          word('這件衣服真好看。', 'Zhè jiàn yīfú zhēn hǎokàn.', 'The clothes are so nice.'),
+        ],
+        groups: [
+          {
+            head: word('件', 'jiàn', 'measure word for clothes'),
+            words: [
+              word('套', 'tào', 'for a suit or set'),
+              word('條', 'tiáo', 'for long, soft things'),
+              word('副', 'fù', 'for a pair of glasses'),
+              word('支', 'zhī', 'for phones, watches…'),
+              word('輛', 'liàng', 'for cars'),
+              word('雙', 'shuāng', 'a pair of'),
+            ],
+          },
+          {
+            head: word('衣服', 'yīfú', 'clothes'),
+            words: [
+              word('西裝', 'xīzhuāng', 'men\'s suit'),
+              word('裙子', 'qúnzi', 'skirt'),
+              word('眼鏡', 'yǎnjìng', 'glasses'),
+              word('手機', 'shǒujī', 'mobile phone'),
+              word('鞋子', 'xiézi', 'shoes'),
+              word('跑車', 'pǎochē', 'sports car'),
+            ],
+          },
+          {
+            head: word('好看', 'hǎokàn', 'nice-looking'),
+            words: [
+              word('挺', 'tǐng', 'well-pressed; sharp'),
+              word('漂亮', 'piàoliang', 'beautiful'),
+              word('時髦', 'shímáo', 'fashionable'),
+              word('酷', 'kù', 'cool'),
+              word('高級', 'gāojí', 'high-class'),
+              word('新', 'xīn', 'new'),
+            ],
+          },
+          {
+            label: 'Put them together: 這…',
+            words: [
+              word('這套西裝', 'zhè tào xīzhuāng', 'this suit'),
+              word('這條裙子', 'zhè tiáo qúnzi', 'this skirt'),
+              word('這副眼鏡', 'zhè fù yǎnjìng', 'these glasses'),
+              word('這支手機', 'zhè zhī shǒujī', 'this phone'),
+              word('這雙鞋子', 'zhè shuāng xiézi', 'these shoes'),
+              word('這輛跑車', 'zhè liàng pǎochē', 'this sports car'),
+            ],
+          },
+        ],
+      },
+      {
+        title: '語音練習',
+        english: 'Pronunciation',
+        description: 'Words built from 菜 cài (dishes) and 市 shì (city; market). Keep 菜\'s c a breathy "ts", and 市\'s sh with the tongue curled back.',
+        groups: [
+          {
+            head: word('菜', 'cài', 'vegetables; dishes'),
+            words: [
+              word('小菜', 'xiǎocài', 'side dish; appetiser'),
+              word('主菜', 'zhǔcài', 'main dish'),
+              word('菠菜', 'bōcài', 'spinach'),
+              word('芹菜', 'qíncài', 'celery'),
+              word('上菜', 'shàng cài', 'to serve the dishes'),
+              word('剩菜', 'shèngcài', 'leftovers'),
+            ],
+          },
+          {
+            head: word('市', 'shì', 'city; market'),
+            words: [
+              word('夜市', 'yèshì', 'night market'),
+              word('紐約市', 'Niǔyuē shì', 'New York City'),
+              word('高雄市', 'Gāoxióng shì', 'Kaohsiung City'),
+              word('臺北市', 'Táiběi shì', 'Taipei City'),
+              word('超市', 'chāoshì', 'supermarket'),
+              word('花市', 'huāshì', 'flower market'),
+            ],
+          },
+        ],
+      },
+      {
+        title: '讚美與回應',
+        english: 'Compliments and modest replies',
+        description: 'Chinese culture values modesty, so compliments are usually played down. Parents also avoid praising their own children, since that counts as praising themselves.',
+        scenes: [
+          {
+            title: 'Looking sharp',
+            lines: [
+              line('A', '你今天好帥！', 'Nǐ jīntiān hǎo shuài!', 'You\'re looking really handsome today!'),
+              line('B', '謝謝，因為我今天要報告。', 'Xièxie, yīnwèi wǒ jīntiān yào bàogào.', 'Thanks, I have to give a presentation today.'),
+            ],
+          },
+          {
+            title: 'Looking pretty',
+            lines: [
+              line('A', '你今天好漂亮！', 'Nǐ jīntiān hǎo piàoliang!', 'You look really pretty today!'),
+              line('B', '沒有啦！', 'Méiyǒu la!', 'Not at all!'),
+            ],
+          },
+          {
+            title: 'Praising a son',
+            lines: [
+              line('A', '你兒子真聰明！', 'Nǐ érzi zhēn cōngmíng!', 'Your son is really clever!'),
+              line('B', '哪裡！哪裡！', 'Nǎlǐ! Nǎlǐ!', 'Not at all!'),
+            ],
+          },
+        ],
+        groups: [],
+      },
+      {
+        title: '漢字練習',
+        english: 'Character drill: the grass and roof radicals',
+        description: 'Characters with 艹 (grass, written 艸 on its own) are often plants or food; characters with 宀 (roof) are often about the home. In brackets: the part added to the radical.',
+        groups: [
+          {
+            // Radicals on their own are rare characters some voices skip, so they're read as a common character with the same sound.
+            head: { ...word('艸', 'cǎo', 'grass'), say: '草' },
+            words: [
+              word('菜', 'cài', 'vegetables (艹 + 采)'),
+              word('花', 'huā', 'flower (艹 + 化)'),
+              word('英', 'yīng', 'outstanding (艹 + 央)'),
+              word('草', 'cǎo', 'grass (艹 + 早)'),
+              word('苦', 'kǔ', 'bitter (艹 + 古)'),
+              word('茶', 'chá', 'tea (艹 + 余)'),
+              word('葉', 'yè', 'leaf (艹 + 枼)'),
+            ],
+          },
+          {
+            head: { ...word('宀', 'mián', 'roof'), say: '棉' },
+            words: [
+              word('宜', 'yí', 'appropriate (宀 + 且)'),
+              word('客', 'kè', 'guest (宀 + 各)'),
+              word('安', 'ān', 'safe (宀 + 女)'),
+              word('完', 'wán', 'to finish (宀 + 元)'),
+              word('室', 'shì', 'room (宀 + 至)'),
+              word('家', 'jiā', 'family; home (宀 + 豕)'),
+              word('寫', 'xiě', 'to write (宀 + 舄)'),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'book2-1',
     book: 2,
     number: 1,
