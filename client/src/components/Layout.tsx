@@ -9,6 +9,7 @@ const links = [
   { to: '/pronunciation', label: 'Pronunciation' },
   { to: '/lessons', label: 'Lessons' },
   { to: '/sounds', label: 'Sounds' },
+  { to: '/topics', label: 'Topics' },
 ]
 
 export function Layout() {

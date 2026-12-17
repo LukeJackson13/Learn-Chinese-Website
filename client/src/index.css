@@ -295,3 +295,31 @@ nav { display: flex; gap: 4px; flex-wrap: wrap; }
   .han { font-size: 38px; }
   .btns { grid-column: 1 / -1; }
 }
+
+/* Picture vocabulary (Topics) */
+.topic-toolbar { align-items: center; }
+.picture-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 10px; margin-bottom: 8px; }
+.picture-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.picture-card:hover { border-color: var(--jade); }
+.picture-card.is-playing { border-color: var(--jade); box-shadow: 0 0 0 2px var(--jade); }
+.picture-card-main { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 14px 8px 10px;
+  display: grid; gap: 2px; justify-items: center; text-align: center; border-radius: var(--radius); flex: 1; }
+.picture-card-main:focus-visible, .picture-card-phrase:focus-visible { outline: 3px solid var(--seal); outline-offset: 2px; }
+.picture-card-picture { font-size: 52px; line-height: 1.15; margin-bottom: 4px; }
+.picture-card-hanzi { font-size: 24px; line-height: 1.3; }
+.picture-card.is-hidden { background: var(--jade-soft); }
+.picture-card.is-hidden .picture-card-picture { font-size: 64px; }
+.picture-card-hint { max-width: 12em; }
+.picture-card-slow { position: absolute; top: 4px; right: 2px; }
+.picture-card-phrase { font: inherit; color: inherit; cursor: pointer; display: grid; gap: 1px; justify-items: center; text-align: center;
+  border: 0; border-top: 1px dashed var(--line); background: var(--bg); padding: 8px 6px; border-radius: 0 0 var(--radius) var(--radius); }
+.picture-card-phrase .hanzi { font-size: 17px; }
+.picture-card-phrase:hover, .picture-card-phrase.is-playing { background: var(--jade-soft); }
+.topic-sentences { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+.topic-sentence { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.topic-sentence.is-playing { border-color: var(--jade); box-shadow: 0 0 0 2px var(--jade); }
+.topic-sentence-text { display: grid; gap: 2px; }
+.topic-sentence-hanzi { font-size: 22px; }
+.topic-sentence-actions { display: flex; gap: 6px; }
+.topic-card-pictures { font-size: 28px; letter-spacing: 4px; }

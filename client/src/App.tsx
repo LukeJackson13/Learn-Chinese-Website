@@ -10,6 +10,8 @@ import { Quiz } from './pages/Quiz'
 import { SoundFamily } from './pages/SoundFamily'
 import { Sounds } from './pages/Sounds'
 import { Tones } from './pages/Tones'
+import { TopicPage } from './pages/TopicPage'
+import { Topics } from './pages/Topics'
 import { Vocabulary } from './pages/Vocabulary'
 
 export default function App() {
@@ -26,6 +28,8 @@ export default function App() {
         <Route path="lessons/:id" element={<LessonPage />} />
         <Route path="sounds" element={<Sounds />} />
         <Route path="sounds/:id" element={<SoundFamily />} />
+        <Route path="topics" element={<Topics />} />
+        <Route path="topics/:id" element={<TopicPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
