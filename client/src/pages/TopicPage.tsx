@@ -143,7 +143,7 @@ export function TopicPage() {
       <h1 className="page-title">
         <span className="hanzi">{topic.title}</span> <span className="pinyin">{topic.pinyin}</span> · {topic.english}
       </h1>
-      <p className="lead">Click a picture to hear the word, and 🐢 to hear it slowly. The line underneath is how you'd say you do it.</p>
+      <p className="lead">Click a picture to hear the word, and 🐢 to hear it slowly. The line underneath shows the word in use: click it to hear that too.</p>
 
       <div className="dialogue-toolbar topic-toolbar">
         <label><input type="checkbox" checked={showPinyin} onChange={e => setShowPinyin(e.target.checked)} /> Show pinyin</label>
