@@ -17,7 +17,7 @@ namespace LearnChinese.Api.Data
 
         public const string StarterName = "hsk1-starter";
 
-        public static IReadOnlyList<WordPack> All { get; } = new[] { Starter, TocflBandA };
+        public static IReadOnlyList<WordPack> All { get; } = new[] { Starter, TocflBandA, Top50Characters };
 
         public static WordPack Starter => new(StarterName, new[]
         {
@@ -435,6 +435,64 @@ namespace LearnChinese.Api.Data
             ("結束", "jiéshù", "to end", A2Daily),
             ("累", "lèi", "tired", A2Daily),
             ("習慣", "xíguàn", "habit / to be used to", A2Daily),
+        });
+
+        private const string Top50 = "Top 50 Characters";
+
+        // The 50 most common characters in modern written Chinese (Jun Da's frequency list), most common first,
+        // in traditional form. Many are grammar words, so the English in brackets says what the character does.
+        public static WordPack Top50Characters => new("top-50-characters", new[]
+        {
+            ("的", "de", "'s; of (shows possession)", Top50),
+            ("一", "yī", "one; a", Top50),
+            ("是", "shì", "to be (am / is / are)", Top50),
+            ("不", "bù", "not; no", Top50),
+            ("了", "le", "(shows something is done or has changed)", Top50),
+            ("在", "zài", "at; in; to be somewhere", Top50),
+            ("人", "rén", "person; people", Top50),
+            ("有", "yǒu", "to have; there is", Top50),
+            ("我", "wǒ", "I; me", Top50),
+            ("他", "tā", "he; him", Top50),
+            ("這", "zhè", "this", Top50),
+            ("個", "gè", "(general measure word)", Top50),
+            ("們", "men", "(plural ending for people)", Top50),
+            ("中", "zhōng", "middle; centre; China (short form)", Top50),
+            ("來", "lái", "to come", Top50),
+            ("上", "shàng", "up; on; above", Top50),
+            ("大", "dà", "big", Top50),
+            ("為", "wèi", "for; because of", Top50),
+            ("和", "hé", "and; with (often hàn in Taiwan)", Top50),
+            ("國", "guó", "country", Top50),
+            ("地", "dì / de", "ground; earth; -ly (as de)", Top50),
+            ("到", "dào", "to arrive; to; until", Top50),
+            ("以", "yǐ", "by means of; using", Top50),
+            ("說", "shuō", "to say; to speak", Top50),
+            ("時", "shí", "time; when", Top50),
+            ("要", "yào", "to want; to need; going to", Top50),
+            ("就", "jiù", "then; right away; exactly", Top50),
+            ("出", "chū", "to go out; to come out", Top50),
+            ("會", "huì", "can (know how to); will", Top50),
+            ("可", "kě", "can; may", Top50),
+            ("也", "yě", "also; too", Top50),
+            ("你", "nǐ", "you", Top50),
+            ("對", "duì", "correct; towards", Top50),
+            ("生", "shēng", "to be born; life; raw", Top50),
+            ("能", "néng", "can; to be able to", Top50),
+            ("而", "ér", "and yet; but (formal)", Top50),
+            ("子", "zǐ", "child; son; noun ending (as zi)", Top50),
+            ("那", "nà", "that; in that case", Top50),
+            ("得", "de / dé", "(links a verb to how it's done); to get (as dé)", Top50),
+            ("於", "yú", "in; at; than (formal)", Top50),
+            ("著", "zhe", "-ing (shows an ongoing state)", Top50),
+            ("下", "xià", "down; under; next", Top50),
+            ("自", "zì", "self; from", Top50),
+            ("之", "zhī", "of (formal, like 's)", Top50),
+            ("年", "nián", "year", Top50),
+            ("過", "guò", "to pass; to have done before", Top50),
+            ("發", "fā", "to send out; to happen", Top50),
+            ("後", "hòu", "after; behind", Top50),
+            ("作", "zuò", "to do; to make; work", Top50),
+            ("裡", "lǐ", "in; inside", Top50),
         });
     }
 }

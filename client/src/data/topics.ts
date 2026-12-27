@@ -254,7 +254,7 @@ export const topics: Topic[] = [
         note: '條 tiáo is for long, soft things: trousers, skirts, ties and scarves.',
         words: [
           w('👖', '褲子', 'kùzi', 'trousers', p('一條褲子', 'yì tiáo kùzi', 'a pair of trousers')),
-          w('👖', '牛仔褲', 'niúzǎikù', 'jeans', p('一條牛仔褲', 'yì tiáo niúzǎikù', 'a pair of jeans')),
+          w('🤠', '牛仔褲', 'niúzǎikù', 'jeans (literally "cowboy trousers")', p('一條牛仔褲', 'yì tiáo niúzǎikù', 'a pair of jeans')),
           w('🩳', '短褲', 'duǎnkù', 'shorts', p('一條短褲', 'yì tiáo duǎnkù', 'a pair of shorts')),
           w('💃', '裙子', 'qúnzi', 'skirt', p('一條裙子', 'yì tiáo qúnzi', 'a skirt')),
           w('👔', '領帶', 'lǐngdài', 'tie', p('一條領帶', 'yì tiáo lǐngdài', 'a tie')),
