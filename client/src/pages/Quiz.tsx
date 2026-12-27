@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { api } from '../api'
+import { BigHanzi } from '../components/BigHanzi'
 import { CategorySelect } from '../components/CategorySelect'
 import { SpeakButton } from '../components/SpeakButton'
 import { useKeyboard } from '../hooks'
@@ -84,7 +85,7 @@ export function Quiz() {
         <p className="alert">No words to quiz. <Link to="/vocabulary">Add some vocabulary</Link> first.</p>
       ) : (
         <div className="card quiz-card center">
-          <div className={mode === 'EnglishToHanzi' ? 'huge prompt' : 'hanzi hanzi-xl'}>{question.prompt}</div>
+          {mode === 'EnglishToHanzi' ? <div className="huge prompt">{question.prompt}</div> : <BigHanzi text={question.prompt} />}
 
           {result && (
             <p className={`alert ${result.correct ? 'alert-success' : 'alert-error'}`}>

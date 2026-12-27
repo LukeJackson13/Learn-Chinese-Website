@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { api } from '../api'
+import { BigHanzi } from '../components/BigHanzi'
 import { CategorySelect } from '../components/CategorySelect'
 import { useKeyboard } from '../hooks'
 import { speak } from '../speech'
@@ -84,10 +85,10 @@ export function Flashcards() {
         <>
           <button type="button" className="flashcard" onClick={flip} title="Click or press Space to flip">
             {!flipped ? (
-              hanziFirst ? <span className="hanzi hanzi-xl">{card.hanzi}</span> : <span className="huge">{card.english}</span>
+              hanziFirst ? <BigHanzi text={card.hanzi} /> : <span className="huge">{card.english}</span>
             ) : (
               <span className="stack-tight">
-                <span className="hanzi hanzi-xl">{card.hanzi}</span>
+                <BigHanzi text={card.hanzi} />
                 <span className="pinyin huge">{card.pinyin}</span>
                 <span className="big">{card.english}</span>
               </span>

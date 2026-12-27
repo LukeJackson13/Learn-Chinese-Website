@@ -17,7 +17,7 @@ namespace LearnChinese.Api.Data
 
         public const string StarterName = "hsk1-starter";
 
-        public static IReadOnlyList<WordPack> All { get; } = new[] { Starter, TocflBandA, Top50Characters };
+        public static IReadOnlyList<WordPack> All { get; } = new[] { Starter, TocflBandA, Top50Characters, TaiwanPhrases };
 
         public static WordPack Starter => new(StarterName, new[]
         {
@@ -493,6 +493,59 @@ namespace LearnChinese.Api.Data
             ("後", "hòu", "after; behind", Top50),
             ("作", "zuò", "to do; to make; work", Top50),
             ("裡", "lǐ", "in; inside", Top50),
+        });
+
+        private const string Phrases = "Taiwan Phrases";
+
+        // Everyday things to say in Taiwan: greetings, how you feel, making plans, ordering, and getting help.
+        public static WordPack TaiwanPhrases => new("taiwan-phrases", new[]
+        {
+            ("不好意思", "bù hǎoyìsi", "excuse me / sorry (polite, used all the time)", Phrases),
+            ("請問…", "qǐngwèn…", "excuse me, may I ask…", Phrases),
+            ("借過一下", "jièguò yíxià", "excuse me, let me through", Phrases),
+            ("你吃飽了嗎？", "nǐ chībǎo le ma?", "have you eaten? (a friendly hello)", Phrases),
+            ("你今天吃飯了嗎？", "nǐ jīntiān chīfàn le ma?", "have you eaten today?", Phrases),
+            ("早安", "zǎo'ān", "good morning", Phrases),
+            ("晚安", "wǎn'ān", "good night", Phrases),
+            ("好久不見", "hǎojiǔ bújiàn", "long time no see", Phrases),
+            ("最近怎麼樣？", "zuìjìn zěnmeyàng?", "how have you been lately?", Phrases),
+            ("我們去逛街吧！", "wǒmen qù guàngjiē ba!", "let's go shopping!", Phrases),
+            ("我們去夜市吧！", "wǒmen qù yèshì ba!", "let's go to the night market!", Phrases),
+            ("我們去吃飯吧！", "wǒmen qù chīfàn ba!", "let's go and eat!", Phrases),
+            ("走吧！", "zǒu ba!", "let's go!", Phrases),
+            ("我餓了", "wǒ è le", "I'm hungry", Phrases),
+            ("我吃飽了", "wǒ chībǎo le", "I'm full", Phrases),
+            ("我好渴", "wǒ hǎo kě", "I'm so thirsty", Phrases),
+            ("我好累", "wǒ hǎo lèi", "I'm so tired", Phrases),
+            ("我想睡覺", "wǒ xiǎng shuìjiào", "I want to sleep", Phrases),
+            ("我不舒服", "wǒ bù shūfu", "I don't feel well", Phrases),
+            ("太熱了！", "tài rè le!", "it's too hot!", Phrases),
+            ("好冷喔！", "hǎo lěng o!", "it's so cold!", Phrases),
+            ("下雨了", "xiàyǔ le", "it's raining", Phrases),
+            ("好吃！", "hǎochī!", "delicious!", Phrases),
+            ("多少錢？", "duōshǎo qián?", "how much is it?", Phrases),
+            ("太貴了！", "tài guì le!", "it's too expensive!", Phrases),
+            ("我要這個", "wǒ yào zhège", "I want this one", Phrases),
+            ("內用還是外帶？", "nèiyòng háishì wàidài?", "eat in or take away?", Phrases),
+            ("我要外帶", "wǒ yào wàidài", "I'd like it to take away", Phrases),
+            ("不要辣", "bú yào là", "not spicy, please", Phrases),
+            ("可以刷卡嗎？", "kěyǐ shuākǎ ma?", "can I pay by card?", Phrases),
+            ("我要結帳", "wǒ yào jiézhàng", "I'd like to pay, please", Phrases),
+            ("我不用袋子", "wǒ búyòng dàizi", "I don't need a bag", Phrases),
+            ("廁所在哪裡？", "cèsuǒ zài nǎlǐ?", "where is the toilet?", Phrases),
+            ("捷運站在哪裡？", "jiéyùnzhàn zài nǎlǐ?", "where is the MRT station?", Phrases),
+            ("我迷路了", "wǒ mílù le", "I'm lost", Phrases),
+            ("可以幫我嗎？", "kěyǐ bāng wǒ ma?", "can you help me?", Phrases),
+            ("我聽不懂", "wǒ tīng bù dǒng", "I don't understand (what I hear)", Phrases),
+            ("請說慢一點", "qǐng shuō màn yìdiǎn", "please speak more slowly", Phrases),
+            ("請再說一次", "qǐng zài shuō yí cì", "please say that again", Phrases),
+            ("這個中文怎麼說？", "zhège Zhōngwén zěnme shuō?", "how do you say this in Chinese?", Phrases),
+            ("等一下", "děng yíxià", "wait a moment", Phrases),
+            ("沒問題", "méi wèntí", "no problem", Phrases),
+            ("沒關係", "méi guānxi", "it's OK / never mind", Phrases),
+            ("真的嗎？", "zhēnde ma?", "really?", Phrases),
+            ("加油！", "jiāyóu!", "you can do it! / go for it!", Phrases),
+            ("辛苦了", "xīnkǔ le", "thanks for your hard work", Phrases),
         });
     }
 }

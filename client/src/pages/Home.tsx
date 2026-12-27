@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../api'
+import { BigHanzi } from '../components/BigHanzi'
 import { SpeakButton } from '../components/SpeakButton'
 import type { Stats } from '../types'
 
@@ -48,7 +49,7 @@ export function Home() {
         {word && (
           <div className="card center">
             <h2 className="card-title muted">Word of the day</h2>
-            <div className="hanzi hanzi-xl">{word.hanzi}</div>
+            <BigHanzi text={word.hanzi} />
             <div className="pinyin big">{word.pinyin} <SpeakButton text={word.hanzi} /></div>
             <div className="big">{word.english}</div>
           </div>

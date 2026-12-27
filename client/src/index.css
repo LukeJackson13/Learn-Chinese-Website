@@ -53,6 +53,8 @@ nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .nowrap { white-space: nowrap; }
 .hanzi { font-family: var(--f-han); font-weight: 500; }
 .hanzi-xl { font-size: 72px; line-height: 1.2; display: block; }
+/* Whole phrases: small enough to stay on one line of a flashcard */
+.hanzi-xl.is-phrase { font-size: 48px; }
 .pinyin { color: var(--seal); }
 .stat { font-size: 40px; font-weight: 600; color: var(--jade); }
 .plain-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
@@ -291,6 +293,7 @@ nav { display: flex; gap: 4px; flex-wrap: wrap; }
 
 @media (max-width: 480px) {
   .hanzi-xl { font-size: 56px; }
+  .hanzi-xl.is-phrase { font-size: 34px; }
   .sound-card { grid-template-columns: 52px 1fr; }
   .han { font-size: 38px; }
   .btns { grid-column: 1 / -1; }

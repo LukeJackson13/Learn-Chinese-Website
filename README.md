@@ -4,7 +4,7 @@ A self-study app for Mandarin: vocabulary list, flashcards, quiz, tones guide an
 
 **Stack:** React 19 + TypeScript (Vite, React Router) front end, ASP.NET Core 8 Web API back end, xUnit tests.
 
-Comes with ~340 TOCFL Band A words (traditional characters, Taiwan usage), split into A1 and A2 across five themes: self and family, numbers/dates/time, household, food and restaurants, and daily activities. There is also a "Top 50 Characters" set: the 50 most common characters in written Chinese. Pick a theme from the category filter on Flashcards or Quiz.
+Comes with ~340 TOCFL Band A words (traditional characters, Taiwan usage), split into A1 and A2 across five themes: self and family, numbers/dates/time, household, food and restaurants, and daily activities. There is also a "Top 50 Characters" set: the 50 most common characters in written Chinese, and a "Taiwan Phrases" set of everyday things to say. Pick a theme from the category filter on Flashcards or Quiz.
 
 ## Project layout
 
