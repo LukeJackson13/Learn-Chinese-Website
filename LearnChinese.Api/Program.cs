@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using LearnChinese.Api.Security;
 using LearnChinese.Api.Services;
 using LearnChinese.Api.Swagger;
 
@@ -19,13 +20,18 @@ builder.Services.AddSwaggerGen(options =>
     options.SchemaFilter<RequireNonNullablePropertiesFilter>();
 });
 
-builder.Services.AddSingleton(sp =>
-    new VocabularyService(Path.Combine(sp.GetRequiredService<IWebHostEnvironment>().ContentRootPath, "App_Data")));
+// Where your words and progress are saved. Defaults to App_Data next to the app; on Azure the DataDirectory
+// setting points it at /home/data, which survives redeploys (each deploy replaces the app's own folder).
+var dataDir = builder.Configuration["DataDirectory"] ?? Path.Combine(builder.Environment.ContentRootPath, "App_Data");
+builder.Services.AddSingleton(_ => new VocabularyService(dataDir));
 builder.Services.AddSingleton<QuizService>();
+builder.Services.AddSiteLock(builder.Configuration, dataDir);
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+// First, so nothing (pages, pictures or API) is served before you sign in.
+app.UseSiteLock();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

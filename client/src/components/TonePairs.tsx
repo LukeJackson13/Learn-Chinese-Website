@@ -65,6 +65,7 @@ export function TonePairs() {
                   const word = words[(picks[key] ?? 0) % words.length]
                   return (
                     <td key={second}>
+                      <span className="pair-tones" aria-hidden="true"><span className={`tone-dot tone-bg-${second}`} />then {toneNames[second]}</span>
                       <button type="button" className="pair" aria-pressed={playing === key}
                               aria-label={`Play ${word.hanzi}, ${word.pinyin.join('')}, ${word.english}`}
                               onClick={() => play(key, word)}>

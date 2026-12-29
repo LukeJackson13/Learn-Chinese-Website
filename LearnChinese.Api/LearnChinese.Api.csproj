@@ -4,6 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Azure only offers .NET 10 and later, so run on a newer version where 8 is missing. -->
+    <RollForward>Major</RollForward>
   </PropertyGroup>
 
   <ItemGroup>

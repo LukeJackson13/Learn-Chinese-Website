@@ -9,6 +9,8 @@ const client = createClient<paths>()
 // openapi-fetch returns { data, error, response } instead of throwing; pages expect a throw on failure.
 async function unwrap<T>(call: Promise<{ data?: T; error?: unknown; response: Response }>): Promise<T> {
   const { data, error, response } = await call
+  // Online, the site has a password: sign in again if the session has run out.
+  if (response.status === 401) window.location.assign('/login')
   if (error !== undefined || !response.ok) throw new Error(`${response.url} failed: ${response.status}`)
   return data as T
 }

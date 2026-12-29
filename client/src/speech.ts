@@ -4,6 +4,12 @@
 const synth: SpeechSynthesis | undefined = typeof window !== 'undefined' ? window.speechSynthesis : undefined
 const VOICE_KEY = 'voice'
 
+// Android has its own speech app, which doesn't need (and can be muted by) the wake-up tricks used on computers.
+export const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
+
+// Browsers load the voice list after the first request for it, so ask early.
+synth?.getVoices()
+
 function score(v: SpeechSynthesisVoice) {
   let n = 0
   if (/zh[-_]TW/i.test(v.lang)) n += 100
@@ -53,6 +59,21 @@ function wakeAudio() {
   } catch { /* no Web Audio */ }
 }
 
+// Tells the page when a word couldn't be played, so it can show how to fix it.
+type ProblemListener = (reason: string) => void
+const problemListeners = new Set<ProblemListener>()
+export function onSpeechProblem(listener: ProblemListener): () => void {
+  problemListeners.add(listener)
+  return () => { problemListeners.delete(listener) }
+}
+const reportProblem = (reason: string) => problemListeners.forEach(l => l(reason))
+
+const START_TIMEOUT = 5000
+let startTimer: ReturnType<typeof setTimeout> | undefined
+let speakTimer: ReturnType<typeof setTimeout> | undefined
+// Chrome can drop an utterance (and its events) that nothing refers to any more.
+let active: SpeechSynthesisUtterance[] = []
+
 interface SpeakOptions {
   rate?: number
   // Spoken silently first: the first syllable after the engine starts often comes out wrong.
@@ -61,28 +82,46 @@ interface SpeakOptions {
 }
 
 export function speak(text: string, { rate = 0.8, warmUp, onEnd }: SpeakOptions = {}) {
-  if (!synth || !text) return
-  const firstTime = !keepAlive
-  wakeAudio()
-  synth.cancel()
+  if (!text) return
+  if (!synth) {
+    reportProblem('this browser has no speech')
+    onEnd?.()
+    return
+  }
+  const firstTime = !isAndroid && !keepAlive
+  if (!isAndroid) wakeAudio()
+  stopSpeaking()
 
   const voice = currentVoice()
   const make = (t: string) => {
     const u = new SpeechSynthesisUtterance(t)
-    u.lang = voice?.lang ?? 'zh-TW'
+    // Android lists languages as zh_TW, but only accepts zh-TW.
+    u.lang = voice?.lang.replace('_', '-') ?? 'zh-TW'
+    u.onstart = () => clearTimeout(startTimer)
     if (voice) u.voice = voice
     return u
   }
 
   const utterance = make(text)
   utterance.rate = rate
-  utterance.onend = utterance.onerror = () => onEnd?.()
+  utterance.onend = () => { clearTimeout(startTimer); onEnd?.() }
+  utterance.onerror = e => {
+    // Being cut off by the next word is normal.
+    if (e.error !== 'interrupted' && e.error !== 'canceled') {
+      clearTimeout(startTimer)
+      reportProblem(e.error)
+    }
+    onEnd?.()
+  }
 
-  setTimeout(() => {
-    if (warmUp) {
+  active = [utterance]
+  speakTimer = setTimeout(() => {
+    startTimer = setTimeout(() => reportProblem('nothing played'), START_TIMEOUT)
+    if (warmUp && !isAndroid) {
       const w = make(warmUp)
       w.volume = 0
       w.rate = 1.3
+      active.push(w)
       synth.speak(w)
     }
     synth.speak(utterance)
@@ -90,6 +129,8 @@ export function speak(text: string, { rate = 0.8, warmUp, onEnd }: SpeakOptions 
 }
 
 export function stopSpeaking() {
+  clearTimeout(speakTimer)
+  clearTimeout(startTimer)
   synth?.cancel()
 }
 

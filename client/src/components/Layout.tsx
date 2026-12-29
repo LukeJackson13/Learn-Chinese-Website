@@ -1,4 +1,6 @@
-import { NavLink, Outlet } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router'
+import { AudioHelp, DesktopSiteNotice } from './AudioHelp'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -13,12 +15,21 @@ const links = [
 ]
 
 export function Layout() {
+  const nav = useRef<HTMLElement>(null)
+  const { pathname } = useLocation()
+
+  // On phones the menu is one row you swipe: keep the current page's link in view.
+  useEffect(() => {
+    const link = nav.current?.querySelector<HTMLElement>('.active')
+    if (nav.current && link) nav.current.scrollLeft = link.offsetLeft - (nav.current.clientWidth - link.offsetWidth) / 2
+  }, [pathname])
+
   return (
     <>
       <header className="site-header">
         <div className="container header-inner">
           <NavLink to="/" className="brand"><span className="hanzi">中文</span> Learn Chinese</NavLink>
-          <nav>
+          <nav ref={nav}>
             {links.map(l => (
               <NavLink key={l.to} to={l.to} end={l.to === '/'} className="nav-link">{l.label}</NavLink>
             ))}
@@ -26,9 +37,10 @@ export function Layout() {
         </div>
       </header>
       <main className="container">
+        <DesktopSiteNotice />
         <Outlet />
       </main>
-      <footer className="container footer">© 2026 Learn Chinese</footer>
+      <footer className="container footer">© 2026 Learn Chinese · <AudioHelp /></footer>
     </>
   )
 }

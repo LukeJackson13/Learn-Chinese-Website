@@ -75,19 +75,19 @@ export function Vocabulary() {
         <>
           <p className="muted">{words.length} word(s)</p>
           <div className="table-wrap">
-            <table className="table">
+            <table className="table word-table">
               <thead>
                 <tr><th>Characters</th><th>Pinyin</th><th>English</th><th>Category</th><th>Score</th><th /></tr>
               </thead>
               <tbody>
                 {words.map(w => (
                   <tr key={w.id}>
-                    <td className="hanzi big">{w.hanzi}</td>
-                    <td className="pinyin nowrap">{w.pinyin} <SpeakButton text={w.hanzi} /></td>
-                    <td>{w.english}</td>
-                    <td><span className="badge">{w.category}</span></td>
-                    <td className="muted small nowrap">{w.correctCount} ✓ / {w.incorrectCount} ✗</td>
-                    <td className="right"><button type="button" className="btn btn-danger btn-sm" onClick={() => deleteWord(w)}>Delete</button></td>
+                    <td className="hanzi big word-hanzi">{w.hanzi}</td>
+                    <td className="pinyin nowrap word-pinyin">{w.pinyin} <SpeakButton text={w.hanzi} /></td>
+                    <td className="word-english">{w.english}</td>
+                    <td className="word-category"><span className="badge">{w.category}</span></td>
+                    <td className="muted small nowrap word-score">{w.correctCount} ✓ / {w.incorrectCount} ✗</td>
+                    <td className="right word-delete"><button type="button" className="btn btn-danger btn-sm" onClick={() => deleteWord(w)}>Delete</button></td>
                   </tr>
                 ))}
               </tbody>

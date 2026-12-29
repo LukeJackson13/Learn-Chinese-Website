@@ -326,3 +326,39 @@ nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .topic-sentence-hanzi { font-size: 22px; }
 .topic-sentence-actions { display: flex; gap: 6px; }
 .topic-card-pictures { font-size: 28px; letter-spacing: 4px; }
+
+/* Sound help and the desktop-site notice */
+.link-button { font: inherit; color: var(--jade); background: none; border: 0; padding: 4px; cursor: pointer; text-decoration: underline; }
+.audio-help { position: fixed; z-index: 10; left: 12px; right: 12px; bottom: 12px; max-width: 480px; max-height: 85vh; overflow-y: auto; margin: 0 auto;
+  padding: 16px; font-size: 15px; color: var(--ink); background: var(--card); border: 1px solid var(--jade); border-radius: 14px; box-shadow: 0 8px 32px rgba(0, 0, 0, .35); }
+.audio-help ol { margin: 8px 0; padding-left: 22px; }
+.desktop-notice { font-size: 28px; }
+.pair-tones { display: none; }
+
+/* Phones: wide tables become cards, and the menu is one row you swipe */
+@media (max-width: 640px) {
+  .site-header { margin-bottom: 16px; }
+  .header-inner { gap: 6px; padding-block: 10px 6px; }
+  nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-link { flex: none; padding: 8px 10px; }
+
+  .word-table, .word-table tbody { display: block; }
+  .word-table thead { display: none; }
+  .word-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .word-table td { padding: 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
+  .word-hanzi { grid-area: 1 / 1; }
+  .word-pinyin { grid-area: 2 / 1; }
+  .word-english { grid-area: 3 / 1; }
+  .word-category { grid-area: 4 / 1; }
+  .word-score { grid-area: 1 / 2; text-align: right; }
+  .word-delete { grid-area: 4 / 2; }
+
+  .tone-pairs { min-width: 0; display: block; background: none; }
+  .tone-pairs thead { display: none; }
+  .tone-pairs tbody { display: grid; gap: 16px; }
+  .tone-pairs tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--card); }
+  .tone-pairs tbody th { grid-column: 1 / -1; width: auto; background: var(--jade-soft); }
+  .pair { min-height: 0; padding-top: 4px; }
+  .pair-tones { display: block; padding: 10px 12px 0; font-size: 12px; color: var(--muted); }
+}
