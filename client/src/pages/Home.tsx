@@ -13,7 +13,7 @@ const sections = [
   { to: '/pronunciation', icon: '音', title: 'Pronunciation', description: 'Every initial and final with audio, for self-study.' },
   { to: '/lessons', icon: '課', title: 'Lessons', description: 'Textbook dialogues to listen to and repeat, line by line.' },
   { to: '/sounds', icon: '電', title: 'Sound families', description: 'Characters that sound alike, like 點 電 店 殿, with the words they build.' },
-  { to: '/topics', icon: '🏀', title: 'Topics', description: 'Picture vocabulary for sports, the café, the office, clothes and colours, with a test-yourself mode.' },
+  { to: '/topics', icon: '🏀', title: 'Topics', description: 'Picture vocabulary for sports, the café, the office, clothes, colours and animals, with a test-yourself mode.' },
 ]
 
 // Outside apps. Plain https links open the installed app on a phone and the website on a PC.
