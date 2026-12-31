@@ -35,6 +35,13 @@ export function saveVoiceName(name: string) {
   try { localStorage.setItem(VOICE_KEY, name) } catch { /* storage unavailable */ }
 }
 
+// How natural it sounds matters most: the basic voices built into Windows are robotic. Then British over American.
+function englishVoices(): SpeechSynthesisVoice[] {
+  const rank = (v: SpeechSynthesisVoice) =>
+    (/en[-_]GB/i.test(v.lang) ? 100 : /en[-_]US/i.test(v.lang) ? 50 : 0) + (/natural|neural/i.test(v.name) ? 400 : /google|online/i.test(v.name) ? 200 : 0)
+  return synth?.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, b) => rank(b) - rank(a)) ?? []
+}
+
 function currentVoice() {
   const voices = getChineseVoices()
   const saved = getSavedVoiceName()
@@ -68,20 +75,22 @@ export function onSpeechProblem(listener: ProblemListener): () => void {
 }
 const reportProblem = (reason: string) => problemListeners.forEach(l => l(reason))
 
-const START_TIMEOUT = 5000
+// How long to wait for a voice to start before trying the next one. Online voices on computers can be slow.
+const START_TIMEOUT = isAndroid ? 2500 : 5000
 let startTimer: ReturnType<typeof setTimeout> | undefined
 let speakTimer: ReturnType<typeof setTimeout> | undefined
 // Chrome can drop an utterance (and its events) that nothing refers to any more.
 let active: SpeechSynthesisUtterance[] = []
 
 interface SpeakOptions {
+  language?: 'zh' | 'en'
   rate?: number
   // Spoken silently first: the first syllable after the engine starts often comes out wrong.
   warmUp?: string
   onEnd?: () => void
 }
 
-export function speak(text: string, { rate = 0.8, warmUp, onEnd }: SpeakOptions = {}) {
+export function speak(text: string, { language = 'zh', rate = 0.8, warmUp, onEnd }: SpeakOptions = {}) {
   if (!text) return
   if (!synth) {
     reportProblem('this browser has no speech')
@@ -92,46 +101,85 @@ export function speak(text: string, { rate = 0.8, warmUp, onEnd }: SpeakOptions 
   if (!isAndroid) wakeAudio()
   stopSpeaking()
 
-  const voice = currentVoice()
-  const make = (t: string) => {
-    const u = new SpeechSynthesisUtterance(t)
+  // Phones sometimes list a voice they can't play. If one fails or stays silent, ask for the language alone and
+  // let the phone choose, then try the next closest accent.
+  const voice = language === 'en' ? englishVoices()[0] ?? null : currentVoice()
+  const attempts: { voice: SpeechSynthesisVoice | null; lang: string }[] = [
     // Android lists languages as zh_TW, but only accepts zh-TW.
-    u.lang = voice?.lang.replace('_', '-') ?? 'zh-TW'
-    u.onstart = () => clearTimeout(startTimer)
-    if (voice) u.voice = voice
-    return u
-  }
+    ...(voice ? [{ voice, lang: voice.lang.replace('_', '-') }] : []),
+    ...(language === 'en' ? ['en-GB', 'en-US'] : ['zh-TW', 'zh-CN']).map(lang => ({ voice: null, lang })),
+  ]
+  const failures: string[] = []
 
-  const utterance = make(text)
-  utterance.rate = rate
-  utterance.onend = () => { clearTimeout(startTimer); onEnd?.() }
-  utterance.onerror = e => {
-    // Being cut off by the next word is normal.
-    if (e.error !== 'interrupted' && e.error !== 'canceled') {
+  function attempt(n: number) {
+    const { voice, lang } = attempts[n]
+    let over = false
+
+    const fail = (reason: string) => {
+      over = true
       clearTimeout(startTimer)
-      reportProblem(e.error)
+      failures.push(`${voice?.name ?? lang}: ${reason}`)
+      synth!.cancel()
+      if (n + 1 < attempts.length) {
+        speakTimer = setTimeout(() => attempt(n + 1), 150)
+        return
+      }
+      reportProblem(failures.join(' / '))
+      onEnd?.()
     }
-    onEnd?.()
-  }
 
-  active = [utterance]
-  speakTimer = setTimeout(() => {
-    startTimer = setTimeout(() => reportProblem('nothing played'), START_TIMEOUT)
+    const make = (t: string) => {
+      const u = new SpeechSynthesisUtterance(t)
+      u.lang = lang
+      if (voice) u.voice = voice
+      u.onstart = () => clearTimeout(startTimer)
+      return u
+    }
+
+    const utterance = make(text)
+    utterance.rate = rate
+    utterance.onend = () => {
+      if (over) return
+      over = true
+      clearTimeout(startTimer)
+      onEnd?.()
+    }
+    utterance.onerror = e => {
+      if (over) return
+      // Being cut off by the next word is normal.
+      if (e.error === 'interrupted' || e.error === 'canceled') {
+        over = true
+        onEnd?.()
+      } else {
+        fail(e.error)
+      }
+    }
+
+    active = [utterance]
+    startTimer = setTimeout(() => fail('silent'), START_TIMEOUT)
     if (warmUp && !isAndroid) {
       const w = make(warmUp)
       w.volume = 0
       w.rate = 1.3
       active.push(w)
-      synth.speak(w)
+      synth!.speak(w)
     }
-    synth.speak(utterance)
-  }, firstTime ? 600 : 150)
+    synth!.speak(utterance)
+  }
+
+  speakTimer = setTimeout(() => attempt(0), firstTime ? 600 : 150)
 }
 
 export function stopSpeaking() {
   clearTimeout(speakTimer)
   clearTimeout(startTimer)
   synth?.cancel()
+}
+
+// For the sound help: how many English voices this device offers, and the one that would be used.
+export function describeEnglishVoices(): string {
+  const voices = englishVoices()
+  return `${voices.length}${voices[0] ? ` (${voices[0].name}, ${voices[0].lang})` : ''}`
 }
 
 // Calls back whenever the browser's voice list loads or changes.

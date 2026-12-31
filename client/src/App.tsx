@@ -1,5 +1,10 @@
 import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
+import { EnglishHome } from './pages/english/EnglishHome'
+import { EnglishLayout } from './pages/english/EnglishLayout'
+import { EnglishMistakes } from './pages/english/EnglishMistakes'
+import { EnglishPractice } from './pages/english/EnglishPractice'
+import { EnglishTopic } from './pages/english/EnglishTopic'
 import { Flashcards } from './pages/Flashcards'
 import { Home } from './pages/Home'
 import { LessonPage } from './pages/LessonPage'
@@ -31,6 +36,13 @@ export default function App() {
         <Route path="topics" element={<Topics />} />
         <Route path="topics/:id" element={<TopicPage />} />
         <Route path="*" element={<NotFound />} />
+      </Route>
+      <Route path="english" element={<EnglishLayout />}>
+        <Route index element={<EnglishHome />} />
+        <Route path="topics/:id" element={<EnglishTopic />} />
+        <Route path="practice" element={<EnglishPractice />} />
+        <Route path="mistakes" element={<EnglishMistakes />} />
+        <Route path="*" element={<EnglishHome />} />
       </Route>
     </Routes>
   )

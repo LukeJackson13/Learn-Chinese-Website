@@ -362,3 +362,15 @@ nav { display: flex; gap: 4px; flex-wrap: wrap; }
   .pair { min-height: 0; padding-top: 4px; }
   .pair-tones { display: block; padding: 10px 12px 0; font-size: 12px; color: var(--muted); }
 }
+
+/* Business English section */
+.phrase-row { display: grid; gap: 8px; justify-items: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.phrase-chinese { font-size: 17px; line-height: 1.5; }
+.phrase-english { font-size: 20px; line-height: 1.4; color: var(--jade); }
+.phrase-note { font-size: 14px; }
+.mistake-wrong { color: var(--bad); }
+.phrase-card .phrase-english { font-size: 24px; }
+.gap-card { text-align: center; }
+.gap-card .phrase-english { color: var(--ink); line-height: 2; }
+.gap-input { width: 8em; font-size: 18px; padding: 4px 8px; text-align: center; }
+.gap-answer { color: var(--jade); border-bottom: 2px solid var(--jade); }

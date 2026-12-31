@@ -9,12 +9,20 @@ using Microsoft.AspNetCore.DataProtection;
 namespace LearnChinese.Api.Security
 {
     /// <summary>
-    /// Puts the whole site behind one password when it is online. Set it with the SitePassword setting.
+    /// Puts the whole site behind a password when it is online. SitePassword opens everything;
+    /// EnglishPassword (optional) opens only the business English section, for the person learning English.
     /// Runs unlocked on your own PC. On Azure a missing password blocks everyone, so the site is never open by accident.
     /// </summary>
     public static class SiteLock
     {
         private const string LoginPath = "/login";
+        private const string EnglishPath = "/english";
+        private const string EnglishLearner = "english";
+        private const string ChineseLearner = "chinese";
+
+        /// <summary>Who is signed in, for keeping scores apart. On your own PC, where nobody signs in, it's you.</summary>
+        public static string LearnerOf(ClaimsPrincipal user) =>
+            user.HasClaim(ClaimTypes.Role, EnglishLearner) ? EnglishLearner : ChineseLearner;
 
         // Azure App Service sets WEBSITE_SITE_NAME.
         private static bool IsLocked(IConfiguration config) =>
@@ -45,6 +53,7 @@ namespace LearnChinese.Api.Security
             if (!IsLocked(app.Configuration)) return;
 
             var password = app.Configuration["SitePassword"];
+            var englishPassword = app.Configuration["EnglishPassword"];
             // One limit for everyone: slows down guessing, and only affects signing in.
             var attempts = new FixedWindowRateLimiter(new FixedWindowRateLimiterOptions
             {
@@ -63,11 +72,13 @@ namespace LearnChinese.Api.Security
                 }
                 else if (context.Request.Path == LoginPath)
                 {
-                    await Login(context, password, attempts);
+                    await Login(context, password, englishPassword, attempts);
                 }
                 else if (context.User.Identity?.IsAuthenticated == true)
                 {
-                    await next();
+                    if (LearnerOf(context.User) == ChineseLearner || IsForEnglishLearner(context.Request.Path)) await next();
+                    else if (context.Request.Path.StartsWithSegments("/api")) context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                    else context.Response.Redirect(EnglishPath);
                 }
                 else if (context.Request.Path.StartsWithSegments("/api"))
                 {
@@ -80,7 +91,12 @@ namespace LearnChinese.Api.Security
             });
         }
 
-        private static async Task Login(HttpContext context, string password, RateLimiter attempts)
+        // Her pages, their API, and the app's own files (scripts, styles, icon).
+        private static bool IsForEnglishLearner(PathString path) =>
+            path.StartsWithSegments(EnglishPath) || path.StartsWithSegments("/api/english")
+            || path.StartsWithSegments("/assets") || path == "/favicon.svg";
+
+        private static async Task Login(HttpContext context, string password, string? englishPassword, RateLimiter attempts)
         {
             if (!HttpMethods.IsPost(context.Request.Method))
             {
@@ -91,29 +107,35 @@ namespace LearnChinese.Api.Security
             using var lease = attempts.AttemptAcquire();
             if (!lease.IsAcquired)
             {
-                await Page(context, StatusCodes.Status429TooManyRequests, Form("Too many tries. Wait a minute and try again."));
+                await Page(context, StatusCodes.Status429TooManyRequests, Form("Too many tries. Wait a minute and try again. 嘗試次數過多，請稍等一分鐘再試。"));
                 return;
             }
 
             var given = context.Request.HasFormContentType ? (await context.Request.ReadFormAsync())["password"].ToString() : "";
-            if (!CryptographicOperations.FixedTimeEquals(Hash(given), Hash(password)))
+            var isChinese = Matches(given, password);
+            var isEnglish = !string.IsNullOrEmpty(englishPassword) && Matches(given, englishPassword);
+            if (!isChinese && !isEnglish)
             {
-                await Page(context, StatusCodes.Status401Unauthorized, Form("That password isn't right."));
+                await Page(context, StatusCodes.Status401Unauthorized, Form("That password isn't right. 密碼不正確。"));
                 return;
             }
 
-            var user = new ClaimsPrincipal(new ClaimsIdentity(CookieAuthenticationDefaults.AuthenticationScheme));
+            var claims = new[] { new Claim(ClaimTypes.Role, isChinese ? ChineseLearner : EnglishLearner) };
+            var user = new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme));
             await context.SignInAsync(user, new AuthenticationProperties { IsPersistent = true });
-            context.Response.Redirect("/");
+            context.Response.Redirect(isChinese ? "/" : EnglishPath);
         }
+
+        private static bool Matches(string given, string expected) =>
+            CryptographicOperations.FixedTimeEquals(Hash(given), Hash(expected));
 
         private static byte[] Hash(string text) => SHA256.HashData(Encoding.UTF8.GetBytes(text));
 
         private static string Form(string message) => $"""
             <form method="post" action="{LoginPath}">
-              <label for="password">Password</label>
+              <label for="password">Password 密碼</label>
               <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
-              <button>Open</button>
+              <button>Open 進入</button>
               <p role="alert">{message}</p>
             </form>
             """;

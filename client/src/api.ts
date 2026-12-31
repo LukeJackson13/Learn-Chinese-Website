@@ -36,4 +36,8 @@ export const api = {
     }))) ?? null,
   answerQuestion: (wordId: string, chosenId: string) =>
     unwrap(client.POST('/api/quiz/answer', { body: { wordId, chosenId } })),
+
+  getEnglishProgress: () => unwrap(client.GET('/api/english/progress')),
+  recordEnglishAnswer: (phraseId: string, correct: boolean) =>
+    unwrap(client.POST('/api/english/progress/{phraseId}', { params: { path: { phraseId } }, body: { correct } })),
 }

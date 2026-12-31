@@ -25,6 +25,7 @@ builder.Services.AddSwaggerGen(options =>
 var dataDir = builder.Configuration["DataDirectory"] ?? Path.Combine(builder.Environment.ContentRootPath, "App_Data");
 builder.Services.AddSingleton(_ => new VocabularyService(dataDir));
 builder.Services.AddSingleton<QuizService>();
+builder.Services.AddSingleton(_ => new PhraseProgressService(dataDir));
 builder.Services.AddSiteLock(builder.Configuration, dataDir);
 
 var app = builder.Build();

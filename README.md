@@ -6,6 +6,12 @@ A self-study app for Mandarin: vocabulary list, flashcards, quiz, tones guide an
 
 Comes with ~340 TOCFL Band A words (traditional characters, Taiwan usage), split into A1 and A2 across five themes: self and family, numbers/dates/time, household, food and restaurants, and daily activities. There is also a "Top 50 Characters" set: the 50 most common characters in written Chinese, and a "Taiwan Phrases" set of everyday things to say. Pick a theme from the category filter on Flashcards or Quiz.
 
+There is also a separate **business English** section at `/english`, for an advanced Mandarin speaker who runs tech events and writes blogs: 60 phrases that start from a situation, flashcards, a fill-in-the-gap exercise and common mistakes, with menus in Traditional Chinese. Its phrases are in `client/src/data/businessEnglish.ts`.
+
+## Hosting it online
+
+Set `SitePassword` to put the whole site behind a password, and optionally `EnglishPassword` for someone who should only see the business English section. Scores are kept separately for each. On Azure App Service the site stays locked until `SitePassword` is set. `DataDirectory` sets where words and scores are saved.
+
 ## Project layout
 
 | Folder | What's in it |
@@ -69,6 +75,8 @@ Any React code that no longer matches the API then fails the build. The generato
 | GET | `/api/quiz/question?mode=&category=&previous=` | Next quiz question |
 | POST | `/api/quiz/answer` | Check and record a quiz answer |
 | GET | `/api/stats` | Totals, accuracy, word of the day, trouble words |
+| GET | `/api/english/progress` | Your business English scores |
+| POST | `/api/english/progress/{phraseId}` | Record a business English answer |
 
 Your words and scores are saved to `LearnChinese.Api/App_Data/words.json`, which is created on first run and isn't checked in.
 

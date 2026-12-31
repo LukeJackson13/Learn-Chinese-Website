@@ -4,6 +4,105 @@
  */
 
 export interface paths {
+    "/api/english/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": {
+                            [key: string]: components["schemas"]["PhraseScore"];
+                        };
+                        "application/json": {
+                            [key: string]: components["schemas"]["PhraseScore"];
+                        };
+                        "text/json": {
+                            [key: string]: components["schemas"]["PhraseScore"];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/english/progress/{phraseId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    phraseId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["PhraseAnswerRequest"];
+                    "text/json": components["schemas"]["PhraseAnswerRequest"];
+                    "application/*+json": components["schemas"]["PhraseAnswerRequest"];
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PhraseScore"];
+                        "application/json": components["schemas"]["PhraseScore"];
+                        "text/json": components["schemas"]["PhraseScore"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/quiz/question": {
         parameters: {
             query?: never;
@@ -365,6 +464,17 @@ export interface components {
             pinyin: string;
             english: string;
             category?: string | null;
+        };
+        PhraseAnswerRequest: {
+            correct: boolean;
+        };
+        PhraseScore: {
+            /** Format: int32 */
+            correct: number;
+            /** Format: int32 */
+            incorrect: number;
+            /** Format: date-time */
+            lastPractised: string;
         };
         ProblemDetails: {
             type?: string | null;
